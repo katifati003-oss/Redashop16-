@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة Redashop16</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Arial;padding:18px}
+h2{color:#d6b45c}
+.container{max-width:650px;margin:auto}
+.panel,.product{background:#202020;padding:16px;border-radius:12px;margin:14px 0}
+input,select,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:8px;font-size:16px}
+input,select{background:#333;color:white}
+button{background:#c9a64e;color:#111;font-weight:bold}
+.delete{background:#a83232;color:white}
+.edit{background:#386c9c;color:white}
+.product{display:flex;gap:12px;align-items:center}
+.product img{width:85px;height:85px;object-fit:cover;border-radius:8px}
+.info{flex:1;min-width:0}
+.info button{font-size:14px;padding:9px}
+#preview{width:120px;height:120px;object-fit:contain;display:none;margin:10px auto}
+.small{color:#bbb;font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>لوحة إدارة Redashop16</h2>
+<div class="panel">
+<h3 id="formTitle">إضافة منتج جديد</h3>
+<input id="name" placeholder="اسم المنتج">
+<input id="price" type="number" placeholder="السعر بالدينار الجزائري">
+<select id="category">
+<option value="عطور">عطور</option>
+<option value="مستحضرات التجميل">مستحضرات التجميل</option>
+<option value="العناية بالبشرة">العناية بالبشرة</option>
+<option value="Ultimate Health & Beauty">Ultimate Health & Beauty</option>
+<option value="أخرى">أخرى</option>
+</select>
+<input id="photo" type="file" accept="image/*">
+<img id="preview">
+<button onclick="saveProduct()">حفظ المنتج</button>
+<button id="cancel" style="display:none;background:#555;color:white" onclick="resetForm()">إلغاء التعديل</button>
+<p class="small">اختر الصورة من معرض الهاتف. التغييرات تحفظ في هذا المتصفح.</p>
+</div>
+<h3>المنتجات المحفوظة</h3>
+<div id="products"></div>
+</div>
+<script>
+const KEY='redashop16_user_products';
+let products=JSON.parse(localStorage.getItem(KEY)||'[]');
+let editingId=null, selectedImage='';
+
+function getImage(p){return p.image||p.img||p.photo||p.imageUrl||''}
+function saveList(){localStorage.setItem(KEY,JSON.stringify(products));render()}
+function render(){
+ const area=document.getElementById('products');
+ area.innerHTML='';
+ if(!products.length){area.innerHTML='<p class="small">لا توجد منتجات مضافة بعد.</p>';return}
+ products.forEach((p,i)=>{
+  const card=document.createElement('div');
+  card.className='product';
+  const img=document.createElement('img');
+  img.src=getImage(p);
+  img.alt=p.name||'منتج';
+  const info=document.createElement('div');
+  info.className='info';
+  const title=document.createElement('strong');
+  title.textContent=p.name||'منتج بدون اسم';
+  const price=document.createElement('p');
+  price.textContent=(p.price||0)+' دج';
+  const edit=document.createElement('button');
+  edit.className='edit';edit.textContent='تعديل';
+  edit.onclick=()=>editProduct(i);
+  const del=document.createElement('button');
+  del.className='delete';del.textContent='حذف';
+  del.onclick=()=>deleteProduct(i);
+  info.append(title,price,edit,del);
+  card.append(img,info);area.append(card);
+ });
+}
+function editProduct(i){
+ const p=products[i];editingId=i;
+ document.getElementById('name').value=p.name||'';
+ document.getElementById('price').value=p.price||'';
+ document.getElementById('category').value=p.category||'أخرى';
+ selectedImage=getImage(p);
+ showPreview(selectedImage);
+ document.getElementById('formTitle').textContent='تعديل المنتج';
+ document.getElementById('cancel').style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function deleteProduct(i){
+ if(!confirm('هل تريد حذف هذا المنتج؟'))return;
+ products.splice(i,1);saveList();
+}
+function showPreview(src){
+ const el=document.getElementById('preview');
+ if(src){el.src=src;el.style.display='block'}
+ else{el.removeAttribute('src');el.style.display='none'}
+}
+document.getElementById('photo').addEventListener('change',function(){
+ const file=this.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=e=>{
+  const img=new Image();
+  img.onload=()=>{
+   const canvas=document.createElement('canvas');
+   const scale=Math.min(1000/img.width,1000/img.height,1);
+   canvas.width=Math.round(img.width*scale);
+   canvas.height=Math.round(img.height*scale);
+   canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+   selectedImage=canvas.toDataURL('image/jpeg',0.82);
+   showPreview(selectedImage);
+  };
+  img.src=e.target.result;
+ };
+ reader.readAsDataURL(file);
+});
+function saveProduct(){
+ const name=document.getElementById('name').value.trim();
+ const price=Number(document.getElementById('price').value);
+ const category=document.getElementById('category').value;
+ if(!name||!price||price<1){alert('أدخل اسم المنتج وسعراً صحيحاً');return}
+ if(editingId===null&&!selectedImage){alert('اختر صورة المنتج');return}
+ if(editingId!==null){
+  const old=products[editingId];
+  products[editingId]={...old,name,price,category,image:selectedImage||getImage(old)};
+ }else{
+  products.push({id:Date.now(),name,price,category,image:selectedImage});
+ }
+ saveList();resetForm();alert('تم حفظ المنتج بنجاح');
+}
+function resetForm(){
+ editingId=null;selectedImage='';
+ document.getElementById('name').value='';
+ document.getElementById('price').value='';
+ document.getElementById('category').value='عطور';
+ document.getElementById('photo').value='';
+ showPreview('');
+ document.getElementById('formTitle').textContent='إضافة منتج جديد';
+ document.getElementById('cancel').style.display='none';
+}
+render();
+</script>
+</body>
+</html>

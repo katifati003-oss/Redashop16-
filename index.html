@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#850018">
+  <title>Redashop16 | عروض Black Friday</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3f3f3;color:#fff;font-family:Tahoma,Arial,sans-serif}
+    .site{max-width:1100px;margin:auto;padding:18px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#fff;color:#171717;border-radius:14px;margin-bottom:18px}
+    .brand{font-size:clamp(20px,4vw,30px);font-weight:900;color:#a90027;letter-spacing:.3px}
+    .tag{font-size:13px;color:#555}
+    .poster{position:relative;isolation:isolate;overflow:hidden;max-width:760px;margin:0 auto;aspect-ratio:4/5;padding:clamp(22px,5vw,48px);text-align:center;border-radius:18px;background:
+      radial-gradient(ellipse at 50% 75%,rgba(255,0,57,.42),transparent 45%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.055) 0 2px,transparent 2px 37px),
+      linear-gradient(145deg,#3c000d,#9e001e 48%,#210008)}
+    .poster:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 48px,rgba(0,0,0,.10) 49px 51px)}
+    .mini{font-size:clamp(11px,2vw,16px);opacity:.85;margin:0 0 8px}
+    .black{font-size:clamp(42px,9vw,88px);font-weight:1000;line-height:.9;letter-spacing:-3px;text-shadow:0 4px 0 #777,0 8px 18px #25000a}
+    .friday{font-size:clamp(35px,8vw,76px);font-weight:900;line-height:1.05;color:transparent;-webkit-text-stroke:2px #fff;text-shadow:0 5px 12px #240008}
+    .sale{font-family:Georgia,serif;font-style:italic;font-size:clamp(38px,8vw,76px);color:#ff4767;transform:rotate(-7deg);margin-top:-4px;text-shadow:0 3px 8px #30000b}
+    .product-title{font-size:clamp(24px,5vw,44px);font-weight:1000;line-height:1.08;margin:22px 0 8px;text-shadow:0 3px 6px #35000b}
+    .product-image{display:block;width:min(88%,560px);height:auto;max-height:42%;object-fit:contain;margin:10px auto 0;filter:drop-shadow(0 14px 15px rgba(0,0,0,.45));border-radius:10px}
+    .discount{position:absolute;left:5%;bottom:8%;width:clamp(115px,22%,190px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;background:#d00036;border:5px solid rgba(255,255,255,.12);box-shadow:0 8px 20px #27000b;font-weight:900;transform:rotate(-9deg)}
+    .discount small{font-size:clamp(13px,2vw,20px)}
+    .discount strong{font-size:clamp(30px,6vw,55px);line-height:1}
+    .details{max-width:760px;margin:18px auto 0;background:#fff;color:#222;padding:22px;border-radius:16px;text-align:center}
+    .details h2{margin:0 0 8px;font-size:clamp(20px,4vw,28px)}
+    .details p{margin:8px 0;color:#555;line-height:1.7}
+    .cta{display:inline-block;margin-top:10px;padding:14px 26px;border-radius:999px;background:#159447;color:#fff;text-decoration:none;font-weight:800}
+    .note{font-size:12px;color:#777;margin-top:12px}
+    footer{text-align:center;color:#777;font-size:12px;padding:18px}
+    @media(max-width:520px){.site{padding:10px}.top{padding:12px}.poster{border-radius:12px}.product-title{margin-top:16px}.discount{bottom:7%}}
+  </style>
+
+<style id="redashop-clean-design">
+/* إخفاء الكتالوج الذي يحتوي صوراً ونصوصاً غير صحيحة */
+#ultimate-catalog,
+#redashop-orders {
+  display: none !important;
+}
+
+/* تصميم المنتجات المضافة */
+#my-added-products {
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 18px 12px !important;
+  color: #f5dfa0;
+}
+#my-added-products h2 {
+  text-align: center;
+  color: #d8b95c;
+  margin-bottom: 22px;
+}
+#my-added-products-grid {
+  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  gap: 13px !important;
+}
+#my-added-products-grid article {
+  background: #fff !important;
+  color: #222 !important;
+  border: 1px solid #d8b95c !important;
+  border-radius: 13px !important;
+  overflow: hidden !important;
+  padding: 0 0 13px !important;
+  text-align: center !important;
+  box-shadow: 0 3px 12px #0002;
+}
+#my-added-products-grid img {
+  width: 100% !important;
+  height: 155px !important;
+  object-fit: contain !important;
+  background: #fff !important;
+  padding: 8px !important;
+}
+#my-added-products-grid h3 {
+  color: #222 !important;
+  font-size: 15px !important;
+  margin: 10px 5px !important;
+  min-height: 35px;
+}
+#my-added-products-grid small {
+  color: #777 !important;
+}
+#my-added-products-grid strong {
+  color: #9a7625 !important;
+  font-size: 17px !important;
+  margin: 10px !important;
+}
+#my-added-products-grid a {
+  display: block !important;
+  margin: 10px !important;
+  padding: 11px 5px !important;
+  background: #168b49 !important;
+  color: white !important;
+  border-radius: 8px !important;
+  text-decoration: none !important;
+  font-weight: bold !important;
+  font-size: 14px !important;
+}
+@media(min-width:700px) {
+  #my-added-products-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  }
+  #my-added-products-grid img {height:190px !important}
+}
+</style>
+
+</head>
+<body>
+  <main class="site">
+    <header class="top">
+      <div class="brand">Redashop16</div>
+      <div class="tag">تسوق بذكاء • عروض مميزة</div>
+    </header>
+
+    <section class="poster" aria-label="إعلان تخفيضات Black Friday">
+      <p class="mini">Redashop16 — عروض إلكترونية ومنزلية</p>
+      <div class="black">BLACK</div>
+      <div class="friday">FRIDAY</div>
+      <div class="sale">Sale</div>
+      <h1 class="product-title">CONDOR<br>PETRIN</h1>
+      <img class="product-image" src="assets/condor-mixer.jpg" alt="عجانة كوندور">
+      <div class="discount"><small>تخفيض يصل إلى</small><strong>65%</strong></div>
+    </section>
+
+    <section class="details">
+      <h2>عرض خاص من Redashop16</h2>
+      <p>عجانة كوندور — للاستفسار عن السعر والتوفر وتفاصيل التوصيل، تواصل معنا مباشرة.</p>
+      <a class="cta" id="order" href="#contact">اطلب عبر واتساب</a>
+      <p class="note" id="contact">يجب إضافة رقم واتساب المتجر في الكود قبل استقبال الطلبات.</p>
+    </section>
+    <footer>© Redashop16</footer>
+  </main>
+  <script>
+    // استبدل الرقم برقم واتساب المتجر مع رمز الدولة، دون + أو مسافات.
+    const WHATSAPP_NUMBER = "213698337744";
+    document.getElementById("order").addEventListener("click", function(e){
+      e.preventDefault();
+      if (WHATSAPP_NUMBER.includes("X")) {
+        alert("أضف رقم واتساب المتجر داخل ملف index.html أولاً.");
+        return;
+      }
+      const msg = encodeURIComponent("السلام عليكم، أريد الاستفسار عن عرض عجانة كوندور من Redashop16.");
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + msg, "_blank");
+    });
+  </script>
+
+<a href="admin/index.html" style="
+position:fixed;bottom:18px;left:18px;z-index:9999;
+background:#176b45;color:white;padding:13px 20px;
+border-radius:12px;text-decoration:none;font-weight:bold;
+box-shadow:0 3px 12px #0003">
+⚙️ لوحة الإدارة
+</a>
+
+
+<section id="product-categories" dir="rtl">
+<style>
+#product-categories {
+  padding:35px 15px;
+  background:#f7faf7;
+  font-family:Arial,sans-serif;
+}
+#product-categories h2 {
+  text-align:center;color:#176b45;
+  font-size:25px;margin-bottom:25px;
+}
+.reda-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:16px;max-width:1100px;margin:auto;
+}
+.reda-card {
+  background:white;border-radius:15px;
+  overflow:hidden;text-align:center;
+  box-shadow:0 3px 14px #00000012;
+  padding-bottom:15px;
+}
+.reda-card img {
+  width:100%;height:175px;object-fit:cover;
+}
+.reda-card h3 {
+  color:#176b45;font-size:16px;padding:0 7px;
+}
+.reda-card p {color:#777;font-size:13px;}
+</style>
+<h2>تسوق حسب الفئة</h2>
+<div class="reda-grid">
+
+<div class="reda-card">
+<img src="assets/products/perfumes.png" alt="العطور" loading="lazy">
+<h3>العطور</h3>
+<p>اكتشف عطوراً مميزة</p>
+</div>
+
+<div class="reda-card">
+<img src="assets/products/perfumes.png" alt="مستحضرات التجميل" loading="lazy">
+<h3>مستحضرات التجميل</h3>
+<p>جمال وأناقة</p>
+</div>
+
+<div class="reda-card">
+<img src="assets/products/health.jpg" alt="Ultimate Health & Beauty" loading="lazy">
+<h3>Ultimate Health & Beauty</h3>
+<p>الصحة والجمال</p>
+</div>
+
+</div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="ultimate-catalog" dir="rtl">
+<style>
+#ultimate-catalog{padding:22px 12px;color:#f5dfa0}
+#ultimate-catalog h2{text-align:center;margin:15px 0 24px}
+#ultimate-catalog .ultimate-real-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#ultimate-catalog .ultimate-real-card{background:#171717;border:1px solid #a58a42;border-radius:18px;overflow:hidden;text-align:center}
+#ultimate-catalog .ultimate-real-image{height:190px;background:#fff;display:flex;align-items:center;justify-content:center}
+#ultimate-catalog .ultimate-real-image img{width:100%;height:100%;object-fit:contain;padding:7px;box-sizing:border-box}
+#ultimate-catalog .ultimate-real-info{padding:12px}
+#ultimate-catalog small{color:#aaa}
+#ultimate-catalog h3{font-size:15px;min-height:40px}
+#ultimate-catalog strong{display:block;color:#f5d77b;font-size:18px;margin:12px 0}
+#ultimate-catalog a{display:block;background:#d8b95c;color:#171717;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold}
+@media(min-width:700px){#ultimate-catalog .ultimate-real-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<h2>منتجات Ultimate Health & Beauty</h2>
+<div class="ultimate-real-grid">
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-0802.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Catalogue C10 2026 - 5 PCS" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-0802</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Catalogue C10 2026 - 5 PCS</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Catalogue%20C10%202026%20-%205%20PCS">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-038.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Multivitamine &amp; Mineral" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-038</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Multivitamine &amp; Mineral</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Multivitamine%20%26%20Mineral">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-288.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Baume A Lèvre Coco" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-288</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Baume A Lèvre Coco</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Baume%20A%20L%C3%A8vre%20Coco">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-321.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Aprés Shampoing Anti-Chute" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-321</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Aprés Shampoing Anti-Chute</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Apr%C3%A9s%20Shampoing%20Anti-Chute">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-303.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Creme Eclaircissante Jour Anti Age SPF30" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-303</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Creme Eclaircissante Jour Anti Age SPF30</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Creme%20Eclaircissante%20Jour%20Anti%20Age%20SPF30">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-20203.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau TurboKetoX30" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-20203</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau TurboKetoX30</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20TurboKetoX30">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-603.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Huile Essentielle Eucalyptus Solde-16 Nouveau Huile Essentielle Arbre A Thé" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-603</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Huile Essentielle Eucalyptus Solde-16 Nouveau Huile Essentielle Arbre A Thé</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Huile%20Essentielle%20Eucalyptus%20Solde-16%20Nouveau%20Huile%20Essentielle%20Arbre%20A%20Th%C3%A9">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-603.png" alt="Huile Essentielle Arbre A Thé" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-603</small>
+        <h3>Huile Essentielle Arbre A Thé</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Huile%20Essentielle%20Arbre%20A%20Th%C3%A9">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-5510.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Pack Capillaire Detox +" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-5510</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Pack Capillaire Detox +</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Pack%20Capillaire%20Detox%20%2B">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-281.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau HOME FRAGRANCE Imperial Oud" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-281</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau HOME FRAGRANCE Imperial Oud</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20HOME%20FRAGRANCE%20Imperial%20Oud">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-000.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Gift Box" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-000</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Gift Box</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Gift%20Box">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-5016.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau ULTMT Liquid Matte 2 2002 Nouveau ULTMT Liquid Matte 3 2003 Nouveau ULTMT Liquid Matte 4 2004 Nouveau ULTMT Liquid Matte 5 2005 Nouveau ULTMT Concealer Rich Chocolate 2204 Nouveau ULTMT Concealer Deep Olive 2203 Nouveau ULTMT Concealer Medium Sand 2202 Nouveau ULTMT Concealer Light Sand 2201 Nouveau Eau Micellaire 4 en 1 253 Nouveau Remplacement d&#x27;huile 264 Nouveau Creme Eclaircissante Zones Intimes 265 Nouveau New Gain Pack" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-5016</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau ULTMT Liquid Matte 2 2002 Nouveau ULTMT Liquid Matte 3 2003 Nouveau ULTMT Liquid Matte 4 2004 Nouveau ULTMT Liquid Matte 5 2005 Nouveau ULTMT Concealer Rich Chocolate 2204 Nouveau ULTMT Concealer Deep Olive 2203 Nouveau ULTMT Concealer Medium Sand 2202 Nouveau ULTMT Concealer Light Sand 2201 Nouveau Eau Micellaire 4 en 1 253 Nouveau Remplacement d&#x27;huile 264 Nouveau Creme Eclaircissante Zones Intimes 265 Nouveau New Gain Pack</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20ULTMT%20Liquid%20Matte%202%202002%20Nouveau%20ULTMT%20Liquid%20Matte%203%202003%20Nouveau%20ULTMT%20Liquid%20Matte%204%202004%20Nouveau%20ULTMT%20Liquid%20Matte%205%202005%20Nouveau%20ULTMT%20Concealer%20Rich%20Chocolate%202204%20Nouveau%20ULTMT%20Concealer%20Deep%20Olive%202203%20Nouveau%20ULTMT%20Concealer%20Medium%20Sand%202202%20Nouveau%20ULTMT%20Concealer%20Light%20Sand%202201%20Nouveau%20Eau%20Micellaire%204%20en%201%20253%20Nouveau%20Remplacement%20d%27huile%20264%20Nouveau%20Creme%20Eclaircissante%20Zones%20Intimes%20265%20Nouveau%20New%20Gain%20Pack">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-5016.png" alt="New Gain Pack" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-5016</small>
+        <h3>New Gain Pack</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20New%20Gain%20Pack">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-027.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Mass Gainer 028 Nouveau Whey Protein" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-027</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Mass Gainer 028 Nouveau Whey Protein</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Mass%20Gainer%20028%20Nouveau%20Whey%20Protein">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-027.png" alt="Whey Protein" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-027</small>
+        <h3>Whey Protein</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Whey%20Protein">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-246.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Gel Douche Coconut 263 Nouveau Mascara Big VOLUME XXL ULTMT 2102 Nouveau Eyeliner ULTMT 2101 Nouveau Gommage a l&#x27;Hibiscus 270 Nouveau Gommage Au Nila Bleu 271 Nouveau Vanilla Blossom Brume" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-246</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Gel Douche Coconut 263 Nouveau Mascara Big VOLUME XXL ULTMT 2102 Nouveau Eyeliner ULTMT 2101 Nouveau Gommage a l&#x27;Hibiscus 270 Nouveau Gommage Au Nila Bleu 271 Nouveau Vanilla Blossom Brume</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Gel%20Douche%20Coconut%20263%20Nouveau%20Mascara%20Big%20VOLUME%20XXL%20ULTMT%202102%20Nouveau%20Eyeliner%20ULTMT%202101%20Nouveau%20Gommage%20a%20l%27Hibiscus%20270%20Nouveau%20Gommage%20Au%20Nila%20Bleu%20271%20Nouveau%20Vanilla%20Blossom%20Brume">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-246.png" alt="Vanilla Blossom Brume" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-246</small>
+        <h3>Vanilla Blossom Brume</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Vanilla%20Blossom%20Brume">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU-5505.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Premium Argan Pack 1" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU-5505</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Premium Argan Pack 1</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Premium%20Argan%20Pack%201">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU037.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Gingembre" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU037</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Gingembre</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Gingembre">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU215.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Ultimate Calm Nuit" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU215</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Ultimate Calm Nuit</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Ultimate%20Calm%20Nuit">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+
+    <article class="ultimate-real-card">
+      <div class="ultimate-real-image">
+        <img src="assets/ultimate-dz/SKU205.png" alt="Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Foot Repair" loading="lazy">
+      </div>
+      <div class="ultimate-real-info">
+        <small>SKU205</small>
+        <h3>Accueil Nos Produits Modèle d&#x27;Entreprise Qualité &amp; Sécurité Catalogue E-Learning Formations Tracking App Informations Produits NOS PRODUITS Notre engagement repose sur notre slogan « Plus de qualité pour votre vie ». Nous mettons à disposition de nos clients ainsi que de nos partenaires distributeurs des solutions favorisant un meilleur bien-être et une qualité de vie améliorée au quotidien, à travers des compléments alimentaires et des produits cosmétiques haut de gamme. Rechercher un Produit Catégories Complément Alimentaire Pack Complément Alimentaire Cosmétique Bio et Naturel Pack Cosmétique Outils de travail Make up Parfums Home Rechercher Nouveau Foot Repair</h3>
+        <strong>السعر عند الطلب</strong>
+        <a href="https://wa.me/213698337744?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20Accueil%20Nos%20Produits%20Mod%C3%A8le%20d%27Entreprise%20Qualit%C3%A9%20%26%20S%C3%A9curit%C3%A9%20Catalogue%20E-Learning%20Formations%20Tracking%20App%20Informations%20Produits%20NOS%20PRODUITS%20Notre%20engagement%20repose%20sur%20notre%20slogan%20%C2%AB%20Plus%20de%20qualit%C3%A9%20pour%20votre%20vie%20%C2%BB.%20Nous%20mettons%20%C3%A0%20disposition%20de%20nos%20clients%20ainsi%20que%20de%20nos%20partenaires%20distributeurs%20des%20solutions%20favorisant%20un%20meilleur%20bien-%C3%AAtre%20et%20une%20qualit%C3%A9%20de%20vie%20am%C3%A9lior%C3%A9e%20au%20quotidien%2C%20%C3%A0%20travers%20des%20compl%C3%A9ments%20alimentaires%20et%20des%20produits%20cosm%C3%A9tiques%20haut%20de%20gamme.%20Rechercher%20un%20Produit%20Cat%C3%A9gories%20Compl%C3%A9ment%20Alimentaire%20Pack%20Compl%C3%A9ment%20Alimentaire%20Cosm%C3%A9tique%20Bio%20et%20Naturel%20Pack%20Cosm%C3%A9tique%20Outils%20de%20travail%20Make%20up%20Parfums%20Home%20Rechercher%20Nouveau%20Foot%20Repair">اطلب عبر واتساب</a>
+      </div>
+    </article>
+    
+</div></section>
+
+
+
+
+
+
+<section id="my-added-products" dir="rtl" style="padding:20px 12px;color:#f5dfa0">
+<h2 style="text-align:center">منتجاتنا الجديدة</h2>
+<div id="my-added-products-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"></div>
+</section>
+<script>
+(()=>{
+ const KEY='redashop16_user_products';
+ function show(){
+  const grid=document.getElementById('my-added-products-grid');
+  if(!grid)return;
+  grid.replaceChildren();
+  let products=[];
+  try{products=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  products.forEach(p=>{
+   const card=document.createElement('article');
+   card.style.cssText='background:#171717;border:1px solid #a58a42;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:12px';
+   const img=document.createElement('img');
+   img.src=p.image;img.alt=p.name;
+   img.style.cssText='width:100%;height:180px;object-fit:contain;background:white';
+   const name=document.createElement('h3');name.textContent=p.name;
+   const category=document.createElement('small');category.textContent=p.category;
+   const price=document.createElement('strong');
+   price.textContent=p.price?p.price+' دج':'السعر عند الطلب';
+   price.style.cssText='display:block;color:#f5d77b;margin:10px';
+   const link=document.createElement('a');
+   link.textContent='اطلب عبر واتساب';
+   link.href='https://wa.me/213698337744?text='+encodeURIComponent('السلام عليكم، أريد طلب '+p.name+(p.price?'، السعر: '+p.price+' دج':''));
+   link.style.cssText='display:block;margin:10px;background:#d8b95c;color:#111;padding:10px;border-radius:9px;text-decoration:none';
+   card.append(img,name,category,price,link);grid.append(card);
+  });
+  document.getElementById('my-added-products').style.display=products.length?'block':'none';
+ }
+ show();
+})();
+</script>
+
+
+<!-- REDASHOP16_WHATSAPP_ORDERS -->
+<style>
+#redashop-orders{padding:20px;margin:20px auto;max-width:900px;color:inherit}
+#redashop-orders h2{text-align:center;color:#c9a64e}
+.reda-order-card{background:#202020;color:white;padding:14px;margin:12px 0;border-radius:12px;display:flex;align-items:center;gap:12px}
+.reda-order-card img{width:75px;height:75px;object-fit:cover;border-radius:8px}
+.reda-order-info{flex:1}
+.reda-order-btn{display:inline-block;background:#168b49;color:white;padding:11px 15px;border-radius:8px;text-decoration:none;font-weight:bold}
+</style>
+<section id="redashop-orders">
+<h2>اطلب منتجاتك عبر واتساب</h2>
+<div id="redashop-order-list"></div>
+</section>
+<script>
+(function(){
+ const key='redashop16_user_products';
+ const list=document.getElementById('redashop-order-list');
+ function renderOrders(){
+  let products=[];
+  try{products=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+  list.innerHTML='';
+  if(!products.length){
+   list.textContent='أضف منتجاتك من لوحة الإدارة لتظهر هنا.';
+   return;
+  }
+  products.forEach(p=>{
+   const name=p.name||'منتج';
+   const price=p.price||'';
+   const image=p.image||p.img||p.photo||p.imageUrl||'';
+   const message='السلام عليكم، أريد طلب المنتج: '+name+
+     (price?'، السعر: '+price+' دج':'');
+   const card=document.createElement('div');
+   card.className='reda-order-card';
+   if(image){
+    const img=document.createElement('img');
+    img.src=image;img.alt=name;card.appendChild(img);
+   }
+   const info=document.createElement('div');
+   info.className='reda-order-info';
+   const title=document.createElement('strong');
+   title.textContent=name;
+   const cost=document.createElement('p');
+   cost.textContent=price?price+' دج':'';
+   const link=document.createElement('a');
+   link.className='reda-order-btn';
+   link.textContent='اطلب عبر واتساب';
+   link.href='https://wa.me/213698337744?text='+encodeURIComponent(message);
+   link.target='_blank';
+   link.rel='noopener';
+   info.append(title,cost,link);
+   card.appendChild(info);
+   list.appendChild(card);
+  });
+ }
+ renderOrders();
+ window.addEventListener('storage',renderOrders);
+})();
+</script>
+
+
+<!-- REDASHOP16_FREE_REDA_AI -->
+<style>
+#reda-ai-button{position:fixed;bottom:20px;left:18px;z-index:9998;background:#c9a64e;color:#171717;border:0;border-radius:50px;padding:15px 20px;font-weight:bold;box-shadow:0 3px 15px #0006}
+#reda-ai-box{display:none;position:fixed;bottom:82px;left:12px;width:min(350px,calc(100vw - 24px));height:440px;max-height:70vh;background:#171717;color:white;border:1px solid #c9a64e;border-radius:16px;z-index:9999;overflow:hidden;box-shadow:0 5px 25px #0009;font-family:Arial}
+#reda-ai-head{background:#c9a64e;color:#171717;padding:14px;font-weight:bold;display:flex;justify-content:space-between}
+#reda-ai-messages{height:315px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.reda-ai-msg{padding:10px 12px;border-radius:12px;max-width:90%;white-space:pre-wrap;line-height:1.6;font-size:14px}
+.reda-ai-bot{background:#303030;align-self:flex-start}
+.reda-ai-user{background:#c9a64e;color:#171717;align-self:flex-end}
+#reda-ai-form{display:flex;gap:6px;padding:9px;border-top:1px solid #444}
+#reda-ai-input{min-width:0;flex:1;padding:11px;border-radius:8px;border:1px solid #777;background:#292929;color:white}
+#reda-ai-send{background:#c9a64e;border:0;border-radius:8px;padding:0 15px;font-weight:bold}
+</style>
+<button id="reda-ai-button">💬 اسأل Reda AI</button>
+<div id="reda-ai-box" dir="rtl">
+ <div id="reda-ai-head">
+  <span>✨ Reda AI - مساعد المتجر</span>
+  <button id="reda-ai-close" style="border:0;background:none;font-size:20px">×</button>
+ </div>
+ <div id="reda-ai-messages"></div>
+ <form id="reda-ai-form">
+  <input id="reda-ai-input" placeholder="اكتب سؤالك هنا..." autocomplete="off">
+  <button id="reda-ai-send">إرسال</button>
+ </form>
+</div>
+<script>
+(()=>{
+ const box=document.getElementById('reda-ai-box');
+ const messages=document.getElementById('reda-ai-messages');
+ const input=document.getElementById('reda-ai-input');
+ const phone='213698337744';
+ let products=[];
+ try{products=JSON.parse(localStorage.getItem('redashop16_user_products')||'[]')}catch(e){}
+ function say(text,who='bot'){
+  const el=document.createElement('div');
+  el.className='reda-ai-msg '+(who==='user'?'reda-ai-user':'reda-ai-bot');
+  el.textContent=text;
+  messages.appendChild(el);
+  messages.scrollTop=messages.scrollHeight;
+ }
+ function answer(q){
+  const s=q.toLowerCase();
+  if(/سلام|مرحبا|أهلا|اهلا|bonjour/.test(s))
+   return 'مرحباً بك في Redashop16 🌟 كيف يمكنني مساعدتك؟ يمكنك السؤال عن المنتجات أو الأسعار أو الطلب.';
+  if(/شحن|توصيل|delivery|livraison/.test(s))
+   return 'نوفر خدمة الطلب عبر واتساب. أرسل لنا ولايتك لنتأكد من تفاصيل التوصيل.';
+  if(/دفع|الدفع|paiement|السعر/.test(s))
+   return 'تجد أسعار المنتجات المعروضة في بطاقاتها. للاستفسار عن الدفع تواصل معنا عبر واتساب.';
+  if(/طلب|اشتر|شراء|commande/.test(s))
+   return 'يمكنك اختيار المنتج والضغط على زر "اطلب عبر واتساب" لإرسال طلبك مباشرة.';
+  if(/منتج|عطر|عطور|كريم|بشرة|تجميل|catalogue/.test(s)){
+   if(!products.length)return 'لم تتم إضافة منتجاتك الخاصة بعد. يمكنك تصفح الكتالوج أو مراسلتنا عبر واتساب.';
+   const matches=products.filter(p=>(p.name+' '+p.category).toLowerCase().includes(s) ||
+    /منتج|عطر|عطور|كريم|بشرة|تجميل/.test(s));
+   const found=matches.slice(0,5);
+   if(!found.length)return 'لم أجد منتجاً مطابقاً في المنتجات المضافة. اكتب اسم منتج آخر أو تواصل معنا.';
+   return 'هذه بعض المنتجات المتوفرة لدينا:\n'+found.map(p=>'• '+p.name+' — '+(p.price||'السعر عند الطلب')+' دج').join('\n');
+  }
+  if(/واتساب|whatsapp|اتصل|تواصل/.test(s))
+   return 'يمكنك التواصل معنا مباشرة عبر واتساب: https://wa.me/'+phone;
+  return 'شكراً لسؤالك 🌟 أستطيع مساعدتك في معرفة المنتجات والأسعار وطريقة الطلب والتوصيل. اكتب سؤالك بشكل أوضح أو تواصل معنا عبر واتساب.';
+ }
+ document.getElementById('reda-ai-button').onclick=()=>{
+  box.style.display='block';
+  if(!messages.childElementCount)say('مرحباً بك في Redashop16 👋 أنا مساعدك. اسألني عن المنتجات أو الأسعار أو طريقة الطلب.');
+ };
+ document.getElementById('reda-ai-close').onclick=()=>box.style.display='none';
+ document.getElementById('reda-ai-form').onsubmit=e=>{
+  e.preventDefault();
+  const q=input.value.trim();if(!q)return;
+  say(q,'user');input.value='';
+  say(answer(q));
+ };
+})();
+</script>
+
+</body>
+</html>

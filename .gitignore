@@ -1,0 +1,13 @@
+.env
+claude.log
+gemini.log
+server.log
+claude-test.json
+__pycache__/
+*.log
+*.pyc
+*-backup.*
+index-backup.html
+index-before-*.html
+claude_server.py
+claude_server-backup.py
