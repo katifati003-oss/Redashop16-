@@ -8,7 +8,7 @@ import json
 
 BASE = Path(__file__).resolve().parent
 app = Flask(__name__)
-
+app.secret_key = os.environ.get("SESSION_SECRET", "change-this-secret")
 def get_key():
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if key:
