@@ -620,7 +620,11 @@ box-shadow:0 3px 12px #0003">
       toggle.textContent=expanded?'إخفاء الوصف':'اقرأ الوصف كاملاً';
     });
     const price=document.createElement('strong');
-    price.textContent=p.price?p.price+' دج':'السعر عند الطلب';
+    if(p.old_price && Number(p.old_price)>Number(p.price)){
+      const old=document.createElement('del');old.textContent=p.old_price+' دج';old.style.cssText='display:block;color:#999;font-size:13px;margin-bottom:4px';
+      const current=document.createElement('span');current.textContent=p.price+' دج';
+      price.append(old,current);
+    }else{price.textContent=p.price?p.price+' دج':'السعر عند الطلب';}
     price.style.cssText='display:block;color:#f5d77b;margin:10px';
     const link=document.createElement('a');
     link.textContent='اطلب عبر واتساب';
