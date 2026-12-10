@@ -81,6 +81,21 @@
   margin: 10px 5px !important;
   min-height: 35px;
 }
+#my-added-products-grid .product-description {
+  color: #666 !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  height: 3.2em !important;
+  min-height: 3.2em !important;
+  max-height: 3.2em !important;
+  overflow: hidden !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+  overflow-wrap: anywhere !important;
+  margin: 8px 10px !important;
+}
 #my-added-products-grid small {
   color: #777 !important;
 }
@@ -545,7 +560,7 @@ box-shadow:0 3px 12px #0003">
     const name=document.createElement('h3');name.textContent=p.name||'';
     const category=document.createElement('small');category.textContent=p.category||'';
     const description=document.createElement('p');description.textContent=p.description||'';
-    description.style.cssText='padding:0 10px;color:#ddd;font-size:13px';
+    description.className='product-description';description.style.cssText='padding:0 10px;color:#ddd;font-size:12px;line-height:1.6;height:3.2em;overflow:hidden';
     const price=document.createElement('strong');
     price.textContent=p.price?p.price+' دج':'السعر عند الطلب';
     price.style.cssText='display:block;color:#f5d77b;margin:10px';
