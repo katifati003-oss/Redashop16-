@@ -525,35 +525,43 @@ box-shadow:0 3px 12px #0003">
 </section>
 <script>
 (()=>{
- const KEY='redashop16_user_products';
- function show(){
-  const grid=document.getElementById('my-added-products-grid');
-  if(!grid)return;
+ const grid=document.getElementById('my-added-products-grid');
+ const section=document.getElementById('my-added-products');
+ if(!grid||!section)return;
+ async function show(){
   grid.replaceChildren();
-  let products=[];
-  try{products=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
-  products.forEach(p=>{
-   const card=document.createElement('article');
-   card.style.cssText='background:#171717;border:1px solid #a58a42;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:12px';
-   const img=document.createElement('img');
-   img.src=p.image;img.alt=p.name;
-   img.style.cssText='width:100%;height:180px;object-fit:contain;background:white';
-   const name=document.createElement('h3');name.textContent=p.name;
-   const category=document.createElement('small');category.textContent=p.category;
-   const price=document.createElement('strong');
-   price.textContent=p.price?p.price+' دج':'السعر عند الطلب';
-   price.style.cssText='display:block;color:#f5d77b;margin:10px';
-   const link=document.createElement('a');
-   link.textContent='اطلب عبر واتساب';
-   link.href='https://wa.me/213698337744?text='+encodeURIComponent('السلام عليكم، أريد طلب '+p.name+(p.price?'، السعر: '+p.price+' دج':''));
-   link.style.cssText='display:block;margin:10px;background:#d8b95c;color:#111;padding:10px;border-radius:9px;text-decoration:none';
-   card.append(img,name,category,price,link);grid.append(card);
-  });
-  document.getElementById('my-added-products').style.display=products.length?'block':'none';
+  try{
+   const response=await fetch('/api/products');
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error||'تعذر تحميل المنتجات');
+   const products=data.products||[];
+   section.style.display=products.length?'block':'none';
+   products.forEach(p=>{
+    const card=document.createElement('article');
+    card.style.cssText='background:#171717;border:1px solid #a58a42;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:12px';
+    const img=document.createElement('img');
+    img.src=p.image_url||'';img.alt=p.name||'منتج';
+    img.style.cssText='width:100%;height:180px;object-fit:contain;background:white';
+    const name=document.createElement('h3');name.textContent=p.name||'';
+    const category=document.createElement('small');category.textContent=p.category||'';
+    const description=document.createElement('p');description.textContent=p.description||'';
+    description.style.cssText='padding:0 10px;color:#ddd;font-size:13px';
+    const price=document.createElement('strong');
+    price.textContent=p.price?p.price+' دج':'السعر عند الطلب';
+    price.style.cssText='display:block;color:#f5d77b;margin:10px';
+    const link=document.createElement('a');
+    link.textContent='اطلب عبر واتساب';
+    link.href='https://wa.me/213698337744?text='+encodeURIComponent('السلام عليكم، أريد طلب '+(p.name||'منتج')+(p.price?'، السعر: '+p.price+' دج':''));
+    link.style.cssText='display:block;margin:10px;background:#d8b95c;color:#111;padding:10px;border-radius:9px;text-decoration:none';
+    card.append(img,name,category,description,price,link);grid.append(card);
+   });
+  }catch(error){
+   section.style.display='block';
+   grid.textContent='تعذر تحميل المنتجات حالياً. يرجى المحاولة لاحقاً.';
+  }
  }
  show();
-})();
-</script>
+})();</script>
 
 
 <!-- REDASHOP16_WHATSAPP_ORDERS -->
