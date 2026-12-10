@@ -182,6 +182,7 @@ def create_product():
         "name": name,
         "description": str(data.get("description", "")).strip(),
         "price": price,
+        "old_price": (float(data["old_price"]) if data.get("old_price") not in (None, "") else None),
         "category": str(data.get("category", "أخرى")).strip(),
         "image_url": str(data.get("image_url", "")).strip(),
     }
@@ -200,7 +201,7 @@ def modify_product(product_id):
             supabase_request("DELETE", "/rest/v1/" + PRODUCTS_TABLE + "?id=eq." + product_id)
             return jsonify(ok=True)
         data = request.get_json(silent=True) or {}
-        allowed = {"name", "description", "price", "category", "image_url"}
+        allowed = {"name", "description", "price", "old_price", "category", "image_url"}
         payload = {k: data[k] for k in allowed if k in data}
         rows = supabase_request("PATCH", "/rest/v1/" + PRODUCTS_TABLE + "?id=eq." + product_id + "&select=*",
                                 payload, {"Prefer": "return=representation"})
