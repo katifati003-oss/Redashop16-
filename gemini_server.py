@@ -1,14 +1,19 @@
 import os
 import time
-from flask import Flask, request, jsonify, make_response, send_from_directory
+from flask import Flask, request, jsonify, make_response, send_from_directory, session
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 import json
+import uuid
+from functools import wraps
 
 BASE = Path(__file__).resolve().parent
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "change-this-secret")
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = True
 def get_key():
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if key:
@@ -92,6 +97,146 @@ WIDGET = r"""
 })();
 </script>
 """
+
+
+
+# ---------------- Redashop16 / Supabase products ----------------
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "").strip()
+PRODUCTS_TABLE = "redashop_products"
+STORAGE_BUCKET = "redashop-products"
+
+def supabase_request(method, path, payload=None, extra_headers=None):
+    if not SUPABASE_URL or not SUPABASE_SERVICE_KEY:
+        raise RuntimeError("إعدادات Supabase غير مكتملة في Render")
+    url = SUPABASE_URL + path
+    headers = {
+        "apikey": SUPABASE_SERVICE_KEY,
+        "Authorization": "Bearer " + SUPABASE_SERVICE_KEY,
+        "Content-Type": "application/json",
+    }
+    if extra_headers:
+        headers.update(extra_headers)
+    body = None if payload is None else json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    req = Request(url, data=body, headers=headers, method=method)
+    with urlopen(req, timeout=30) as response:
+        raw = response.read().decode("utf-8", errors="replace")
+        return json.loads(raw) if raw else None
+
+def admin_required(fn):
+    @wraps(fn)
+    def wrapped(*args, **kwargs):
+        if not session.get("redashop_admin"):
+            return jsonify(error="يجب تسجيل دخول الإدارة أولاً"), 401
+        return fn(*args, **kwargs)
+    return wrapped
+
+@app.route("/admin")
+def admin_page():
+    return send_from_directory(BASE / "admin", "index.html")
+
+@app.route("/api/admin/login", methods=["POST"])
+def admin_login():
+    data = request.get_json(silent=True) or {}
+    password = str(data.get("password", ""))
+    if not ADMIN_PASSWORD:
+        return jsonify(error="كلمة مرور الإدارة غير مضبوطة في Render"), 500
+    if password != ADMIN_PASSWORD:
+        return jsonify(error="كلمة المرور غير صحيحة"), 401
+    session["redashop_admin"] = True
+    return jsonify(ok=True)
+
+@app.route("/api/admin/logout", methods=["POST"])
+def admin_logout():
+    session.pop("redashop_admin", None)
+    return jsonify(ok=True)
+
+@app.route("/api/admin/me")
+def admin_me():
+    return jsonify(authenticated=bool(session.get("redashop_admin")))
+
+@app.route("/api/products", methods=["GET"])
+def list_products():
+    try:
+        rows = supabase_request("GET", "/rest/v1/" + PRODUCTS_TABLE + "?select=*&order=created_at.desc")
+        return jsonify(products=rows or [])
+    except HTTPError as e:
+        detail = e.read().decode("utf-8", errors="replace")
+        return jsonify(error="تعذر قراءة المنتجات من Supabase: " + detail[:250]), 502
+    except Exception as e:
+        return jsonify(error=str(e)), 502
+
+@app.route("/api/admin/products", methods=["POST"])
+@admin_required
+def create_product():
+    data = request.get_json(silent=True) or {}
+    name = str(data.get("name", "")).strip()
+    try:
+        price = float(data.get("price", 0))
+    except (TypeError, ValueError):
+        price = 0
+    if not name or price <= 0:
+        return jsonify(error="اسم المنتج والسعر مطلوبان"), 400
+    payload = {
+        "name": name,
+        "description": str(data.get("description", "")).strip(),
+        "price": price,
+        "category": str(data.get("category", "أخرى")).strip(),
+        "image_url": str(data.get("image_url", "")).strip(),
+    }
+    try:
+        rows = supabase_request("POST", "/rest/v1/" + PRODUCTS_TABLE + "?select=*", payload,
+                                {"Prefer": "return=representation"})
+        return jsonify(product=(rows or [None])[0]), 201
+    except Exception as e:
+        return jsonify(error="تعذر حفظ المنتج: " + str(e)), 502
+
+@app.route("/api/admin/products/<product_id>", methods=["PATCH", "DELETE"])
+@admin_required
+def modify_product(product_id):
+    try:
+        if request.method == "DELETE":
+            supabase_request("DELETE", "/rest/v1/" + PRODUCTS_TABLE + "?id=eq." + product_id)
+            return jsonify(ok=True)
+        data = request.get_json(silent=True) or {}
+        allowed = {"name", "description", "price", "category", "image_url"}
+        payload = {k: data[k] for k in allowed if k in data}
+        rows = supabase_request("PATCH", "/rest/v1/" + PRODUCTS_TABLE + "?id=eq." + product_id + "&select=*",
+                                payload, {"Prefer": "return=representation"})
+        return jsonify(product=(rows or [None])[0])
+    except Exception as e:
+        return jsonify(error="تعذر تحديث المنتج: " + str(e)), 502
+
+@app.route("/api/admin/upload", methods=["POST"])
+@admin_required
+def upload_product_image():
+    file = request.files.get("file")
+    if not file or not file.filename:
+        return jsonify(error="اختر صورة أولاً"), 400
+    content_type = file.mimetype or "application/octet-stream"
+    if not content_type.startswith("image/"):
+        return jsonify(error="الملف يجب أن يكون صورة"), 400
+    extension = (file.filename.rsplit(".", 1)[-1].lower() if "." in file.filename else "jpg")
+    if extension not in ("jpg", "jpeg", "png", "webp", "gif"):
+        extension = "jpg"
+    object_name = uuid.uuid4().hex + "." + extension
+    try:
+        raw = file.read()
+        url = SUPABASE_URL + "/storage/v1/object/" + STORAGE_BUCKET + "/" + object_name
+        req = Request(url, data=raw, headers={
+            "apikey": SUPABASE_SERVICE_KEY,
+            "Authorization": "Bearer " + SUPABASE_SERVICE_KEY,
+            "Content-Type": content_type,
+            "x-upsert": "true",
+        }, method="POST")
+        with urlopen(req, timeout=60) as response:
+            response.read()
+        public_url = SUPABASE_URL + "/storage/v1/object/public/" + STORAGE_BUCKET + "/" + object_name
+        return jsonify(image_url=public_url)
+    except Exception as e:
+        return jsonify(error="تعذر رفع الصورة: " + str(e)), 502
+
 
 @app.route("/")
 def home():
@@ -180,5 +325,3 @@ def files(filename):
 if __name__ == "__main__":
     print("Redashop16 + Gemini يعمل على http://127.0.0.1:5000")
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
-
-# Redashop16 Supabase integration update
