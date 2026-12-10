@@ -190,6 +190,22 @@ body>a[href="admin/index.html"]{bottom:16px!important;right:14px!important;paddi
 }
 </style>
 
+<style id="redashop16-perfume-hero">
+.rd-perfume-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(220px,38vw,390px);margin:0 auto 20px;border-radius:20px;background:radial-gradient(circle at 78% 45%,#74213b,#1d1018 62%,#100d12);box-shadow:0 12px 32px #29101d22}
+.rd-perfume-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;opacity:.88;animation:rdPerfumeFloat 8s ease-in-out infinite alternate;z-index:-2}
+.rd-perfume-shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(17,8,14,.12),rgba(17,8,14,.82) 58%,rgba(17,8,14,.92));z-index:-1}
+.rd-perfume-copy{position:relative;max-width:58%;padding:clamp(20px,5vw,48px);color:#fff;text-align:right;text-shadow:0 2px 12px #0008}
+.rd-perfume-copy span{font-size:10px;letter-spacing:2px;color:#f0d59b;font-weight:bold}
+.rd-perfume-copy h1{font-size:clamp(23px,4.5vw,48px);line-height:1.25;margin:12px 0;color:#fff}
+.rd-perfume-copy p{font-size:clamp(12px,1.8vw,17px);color:#f5e7e9;margin:0 0 20px}
+.rd-perfume-copy a{display:inline-block;background:linear-gradient(110deg,#f0d59b,#b88943);color:#24151a;text-decoration:none;font-weight:900;padding:12px 22px;border-radius:999px;box-shadow:0 5px 18px #0004}
+.rd-perfume-glint{position:absolute;top:-30%;left:-35%;width:24%;height:160%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:rdPerfumeShine 6s ease-in-out infinite;pointer-events:none}
+@keyframes rdPerfumeFloat{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes rdPerfumeShine{0%,35%{left:-35%;opacity:0}55%{opacity:1}100%{left:125%;opacity:0}}
+@media(max-width:600px){.rd-perfume-hero{min-height:245px;border-radius:15px;margin-bottom:14px}.rd-perfume-hero>img{object-position:58% center}.rd-perfume-shade{background:linear-gradient(270deg,rgba(17,8,14,.08),rgba(17,8,14,.72) 55%,rgba(17,8,14,.9))}.rd-perfume-copy{max-width:72%;padding:18px}.rd-perfume-copy h1{font-size:23px}.rd-perfume-copy p{font-size:12px;margin-bottom:14px}.rd-perfume-copy a{padding:10px 16px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.rd-perfume-hero>img,.rd-perfume-glint{animation:none}}
+</style>
+
 </head>
 <body>
   <main class="site">
@@ -197,6 +213,18 @@ body>a[href="admin/index.html"]{bottom:16px!important;right:14px!important;paddi
       <div class="brand">Redashop16</div>
       <div class="tag">تسوق بذكاء • عروض مميزة</div>
     </header>
+
+    <section class="rd-perfume-hero" aria-label="إعلان عطر Redashop16">
+      <img src="assets/products/perfumes.png" alt="تشكيلة عطور فاخرة" loading="eager">
+      <div class="rd-perfume-shade"></div>
+      <div class="rd-perfume-copy">
+        <span>REDASHOP16 · COLLECTION</span>
+        <h1>عطركِ… لمستكِ الخاصة</h1>
+        <p>اكتشفي الأناقة في كل تفصيلة</p>
+        <a href="#my-added-products">اكتشفي المنتجات</a>
+      </div>
+      <span class="rd-perfume-glint"></span>
+    </section>
 
     <section class="poster" aria-label="إعلان تخفيضات Black Friday">
       <p class="mini">Redashop16 — عروض إلكترونية ومنزلية</p>
