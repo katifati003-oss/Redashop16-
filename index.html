@@ -549,6 +549,22 @@ box-shadow:0 3px 12px #0003">
 
 
 
+<section id="redashop-search" dir="rtl" aria-label="البحث عن المنتجات">
+  <form id="redashop-search-form" role="search">
+    <input id="redashop-search-input" type="search" placeholder="ابحث عن منتجك أو علامة تجارية" autocomplete="off" aria-label="ابحث عن منتجك أو علامة تجارية">
+    <button type="submit">بحث</button>
+  </form>
+  <p id="redashop-search-count" aria-live="polite"></p>
+</section>
+<style>
+#redashop-search{max-width:900px;margin:18px auto 8px;padding:0 14px}
+#redashop-search-form{display:flex;align-items:center;gap:0;background:#fff;border:2px solid #d8b95c;border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #0001;min-height:56px}
+#redashop-search-input{flex:1;min-width:0;width:100%;border:0;outline:0;background:#fff;color:#222;padding:14px 16px;font-size:15px;text-align:right}
+#redashop-search-input::placeholder{color:#888;opacity:1}
+#redashop-search-form button{align-self:stretch;border:0;background:#168b49;color:#fff;font-size:16px;font-weight:bold;padding:0 23px;cursor:pointer}
+#redashop-search-count{min-height:20px;margin:7px 5px 0;color:#777;font-size:12px}
+@media(max-width:480px){#redashop-search{margin:14px auto 5px}#redashop-search-form{min-height:52px}#redashop-search-input{font-size:14px;padding:12px}#redashop-search-form button{padding:0 18px}}
+</style>
 <section id="my-added-products" dir="rtl" style="padding:20px 12px;color:#f5dfa0">
 <h2 style="text-align:center">منتجاتنا الجديدة</h2>
 <div id="my-added-products-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"></div>
@@ -557,7 +573,24 @@ box-shadow:0 3px 12px #0003">
 (()=>{
  const grid=document.getElementById('my-added-products-grid');
  const section=document.getElementById('my-added-products');
+ const searchForm=document.getElementById('redashop-search-form');
+ const searchInput=document.getElementById('redashop-search-input');
+ const searchCount=document.getElementById('redashop-search-count');
  if(!grid||!section)return;
+ let allProducts=[];
+ function filterProducts(){
+  const query=(searchInput?.value||'').trim().toLocaleLowerCase();
+  let visible=0;
+  grid.querySelectorAll('article').forEach(card=>{
+   const haystack=(card.dataset.search||'').toLocaleLowerCase();
+   const match=!query||haystack.includes(query);
+   card.style.display=match?'':'none';
+   if(match)visible++;
+  });
+  if(searchCount){
+   searchCount.textContent=query?(visible?'تم العثور على '+visible+' منتج':'لا توجد منتجات تطابق بحثك'):'';
+  }
+ }
  async function show(){
   grid.replaceChildren();
   try{
@@ -565,9 +598,11 @@ box-shadow:0 3px 12px #0003">
    const data=await response.json();
    if(!response.ok)throw new Error(data.error||'تعذر تحميل المنتجات');
    const products=data.products||[];
+   allProducts=products;
    section.style.display=products.length?'block':'none';
    products.forEach(p=>{
     const card=document.createElement('article');
+    card.dataset.search=[p.name,p.description,p.category].filter(Boolean).join(' ');
     card.style.cssText='background:#171717;border:1px solid #a58a42;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:12px';
     const img=document.createElement('img');
     img.src=p.image_url||'';img.alt=p.name||'منتج';
@@ -593,11 +628,14 @@ box-shadow:0 3px 12px #0003">
     link.style.cssText='display:block;margin:10px;background:#d8b95c;color:#111;padding:10px;border-radius:9px;text-decoration:none';
     card.append(img,name,category,description,toggle,price,link);grid.append(card);
    });
+   filterProducts();
   }catch(error){
    section.style.display='block';
    grid.textContent='تعذر تحميل المنتجات حالياً. يرجى المحاولة لاحقاً.';
   }
  }
+ if(searchForm)searchForm.addEventListener('submit',event=>{event.preventDefault();filterProducts();});
+ if(searchInput)searchInput.addEventListener('input',filterProducts);
  show();
 })();</script>
 
