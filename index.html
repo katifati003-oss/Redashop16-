@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#850018">
-  <title>Luna Looks | متجر العطور والجمال</title>
+  <meta name="theme-color" content="#9c3153">
+  <title>Luna Looks | متجر العطور والمكياج والعناية</title>
+  <meta name="description" content="Luna Looks — اكتشفي العطور ومستحضرات التجميل والعناية. اطلبي بسهولة عبر واتساب مع التوصيل إلى جميع ولايات الجزائر.">
   <style>
     *{box-sizing:border-box}
     body{margin:0;background:#f3f3f3;color:#fff;font-family:Tahoma,Arial,sans-serif}
@@ -214,13 +215,32 @@ body>a[href="admin/index.html"]{bottom:16px!important;right:14px!important;paddi
 @media(max-width:520px){.top{flex-wrap:wrap}.luna-social-link{padding:9px 12px;font-size:12px}}
 </style>
 
+
+<style id="luna-looks-brand-theme">
+:root{--luna-rose:#9c3153;--luna-rose-dark:#64213b;--luna-gold:#c9a66b;--luna-cream:#fff8f5;--luna-ink:#33252b}
+body{background:var(--luna-cream)!important;color:var(--luna-ink)!important}
+.top{border:1px solid #f0dfe3!important;box-shadow:0 6px 22px #64213b12!important}
+.brand{color:var(--luna-rose)!important}
+.tag{color:#806b72!important}
+.details,#luna-order-form-wrap{border-color:#f0dfe3!important;background:#fff!important}
+.details h2,#luna-order-form-wrap h2,#my-added-products h2{color:var(--luna-rose-dark)!important}
+.cta,#redashop-search-form button,#my-added-products-grid a,#luna-customer-order-form button{background:var(--luna-rose)!important;color:#fff!important}
+#my-added-products-grid article{border-color:#f0dfe3!important}
+#my-added-products-grid strong{color:var(--luna-rose)!important}
+#my-added-products-grid .description-toggle{color:var(--luna-rose)!important}
+#luna-order-form-wrap input:focus,#luna-order-form-wrap select:focus,#luna-order-form-wrap textarea:focus{outline:2px solid #d9a6b7;border-color:var(--luna-rose)!important}
+body>a[href="admin/index.html"]{background:var(--luna-rose-dark)!important}
+#reda-ai-button{background:var(--luna-gold)!important;color:#33252b!important}
+footer{color:#927e85!important}
+</style>
+
 </head>
 <body>
   <main class="site">
     <header class="top">
       <div class="brand">Luna Looks</div>
       <a id="luna-tiktok-link" class="luna-social-link" href="https://www.tiktok.com/@lunalooks8" target="_blank" rel="noopener noreferrer" aria-label="تابعونا على TikTok"><span class="luna-tiktok-mark">♪</span><span>تابعينا على TikTok</span></a>
-      <div class="tag">تسوق بذكاء • عروض مميزة</div>
+      <div class="tag">عطور • مكياج • عناية وجمال</div>
     </header>
 
     <section class="rd-perfume-hero" aria-label="إعلان عطر Luna Looks">
@@ -755,7 +775,7 @@ box-shadow:0 3px 12px #0003">
 </style>
 <section id="luna-order-form-wrap" dir="rtl">
  <h2>أرسلي طلبك إلى Luna Looks</h2>
- <p class="luna-hint">املئي البيانات وسيفتح واتساب برسالة جاهزة لتأكيد طلبك. التوصيل والدفع حسب شروط شركة المنتج.</p>
+ <p class="luna-hint">املئي البيانات وسيفتح واتساب برسالة جاهزة لتأكيد طلبك. التوصيل متوفر إلى جميع ولايات الجزائر. أرسلي طلبك وسنتواصل معك لتأكيد التفاصيل.</p>
  <form id="luna-customer-order-form">
   <label>الشركة
    <select name="brand" required>
