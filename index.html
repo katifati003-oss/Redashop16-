@@ -732,6 +732,82 @@ box-shadow:0 3px 12px #0003">
 </script>
 
 
+<!-- LUNA LOOKS CUSTOMER ORDER FORM -->
+<style>
+#luna-order-form-wrap{max-width:680px;margin:28px auto;padding:20px;background:#fff;border:1px solid #eadfce;border-radius:16px;box-shadow:0 4px 18px #0000000d;color:#29251f}
+#luna-order-form-wrap h2{text-align:center;color:#176b45;margin:0 0 8px}
+#luna-order-form-wrap .luna-hint{text-align:center;color:#6b6258;font-size:14px;margin:0 0 18px;line-height:1.7}
+#luna-customer-order-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#luna-customer-order-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+#luna-customer-order-form input,#luna-customer-order-form select,#luna-customer-order-form textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #d8d0c5;border-radius:9px;background:#fff;font:inherit;min-width:0}
+#luna-customer-order-form .luna-full{grid-column:1/-1}
+#luna-customer-order-form button{grid-column:1/-1;border:0;border-radius:10px;background:#176b45;color:#fff;padding:14px;font-weight:bold;font-size:16px}
+@media(max-width:520px){#luna-customer-order-form{grid-template-columns:1fr}#luna-customer-order-form .luna-full{grid-column:auto}}
+</style>
+<section id="luna-order-form-wrap" dir="rtl">
+ <h2>أرسلي طلبك إلى Luna Looks</h2>
+ <p class="luna-hint">املئي البيانات وسيفتح واتساب برسالة جاهزة لتأكيد طلبك. التوصيل والدفع حسب شروط شركة المنتج.</p>
+ <form id="luna-customer-order-form">
+  <label>الشركة
+   <select name="brand" required>
+    <option value="">اختاري الشركة</option>
+    <option>Ultimate Health &amp; Beauty</option>
+    <option>ARVEA</option>
+   </select>
+  </label>
+  <label>اسم المنتج
+   <input name="product" required placeholder="اكتبي اسم المنتج">
+  </label>
+  <label>الكمية
+   <input name="quantity" type="number" min="1" max="50" value="1" required>
+  </label>
+  <label>الاسم واللقب
+   <input name="customer" autocomplete="name" required>
+  </label>
+  <label>رقم الهاتف
+   <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+  </label>
+  <label>الولاية
+   <input name="wilaya" required>
+  </label>
+  <label>البلدية
+   <input name="municipality" required>
+  </label>
+  <label class="luna-full">العنوان بالتفصيل
+   <textarea name="address" rows="2" required></textarea>
+  </label>
+  <label class="luna-full">ملاحظة إضافية (اختياري)
+   <textarea name="note" rows="2"></textarea>
+  </label>
+  <button type="submit">إرسال الطلب عبر واتساب</button>
+ </form>
+</section>
+<script>
+(function(){
+ const form=document.getElementById('luna-customer-order-form');
+ if(!form)return;
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!form.reportValidity())return;
+  const d=new FormData(form);
+  const msg=[
+   'طلب جديد من متجر Luna Looks',
+   'الشركة: '+d.get('brand'),
+   'المنتج: '+d.get('product'),
+   'الكمية: '+d.get('quantity'),
+   'الاسم: '+d.get('customer'),
+   'الهاتف: '+d.get('phone'),
+   'الولاية: '+d.get('wilaya'),
+   'البلدية: '+d.get('municipality'),
+   'العنوان: '+d.get('address'),
+   d.get('note')?'ملاحظة: '+d.get('note'):''
+  ].filter(Boolean).join('\n');
+  window.open('https://wa.me/213698337744?text='+encodeURIComponent(msg),'_blank','noopener');
+ });
+})();
+</script>
+
+
 <!-- REDASHOP16_FREE_REDA_AI -->
 <style>
 #reda-ai-button{position:fixed;bottom:20px;left:18px;z-index:9998;background:#c9a64e;color:#171717;border:0;border-radius:50px;padding:15px 20px;font-weight:bold;box-shadow:0 3px 15px #0006}
