@@ -209,6 +209,43 @@ def modify_product(product_id):
     except Exception as e:
         return jsonify(error="تعذر تحديث المنتج: " + str(e)), 502
 
+
+@app.route("/api/admin/products/bulk", methods=["POST"])
+@admin_required
+def bulk_create_products():
+    data = request.get_json(silent=True)
+    if not isinstance(data, list) or not data:
+        return jsonify(error="أرسل قائمة منتجات بصيغة JSON"), 400
+    if len(data) > 200:
+        return jsonify(error="الحد الأقصى 200 منتج في الدفعة الواحدة"), 400
+    rows = []
+    for i, item in enumerate(data, start=1):
+        if not isinstance(item, dict):
+            return jsonify(error=f"المنتج رقم {i} غير صالح"), 400
+        name = str(item.get("name", "")).strip()
+        try:
+            price = float(item.get("price", 0))
+            old_raw = item.get("old_price")
+            old_price = float(old_raw) if old_raw not in (None, "") else None
+        except (TypeError, ValueError):
+            return jsonify(error=f"السعر غير صالح في المنتج رقم {i}"), 400
+        if not name or price <= 0 or (old_price is not None and old_price <= price):
+            return jsonify(error=f"راجع الاسم والأسعار في المنتج رقم {i}"), 400
+        rows.append({
+            "name": name,
+            "description": str(item.get("description", "")).strip(),
+            "price": price,
+            "old_price": old_price,
+            "category": str(item.get("category", "أخرى")).strip() or "أخرى",
+            "image_url": str(item.get("image_url", "")).strip(),
+        })
+    try:
+        saved = supabase_request("POST", "/rest/v1/" + PRODUCTS_TABLE + "?select=*", rows,
+                                 {"Prefer": "return=representation"})
+        return jsonify(ok=True, imported=len(saved or []), products=saved or []), 201
+    except Exception as e:
+        return jsonify(error="تعذر استيراد المنتجات: " + str(e)), 502
+
 @app.route("/api/admin/upload", methods=["POST"])
 @admin_required
 def upload_product_image():
