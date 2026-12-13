@@ -40,6 +40,14 @@ button{background:#c9a64e;color:#111;font-weight:bold}.delete{background:#a83232
 <button id="cancel" class="hidden" style="background:#555;color:white">إلغاء التعديل</button>
 <p class="small">المنتجات والصور تحفظ في قاعدة البيانات وتظهر لجميع الزوار.</p>
 </div>
+
+<div class="panel" id="bulkImportPanel">
+<h3>📦 إدراج جماعي للمنتجات</h3>
+<p class="small">ارفع ملف JSON يحتوي على قائمة المنتجات. الحد الأقصى 200 منتج في كل دفعة. الحقول: name, description, price, old_price, category, image_url.</p>
+<input id="bulkFile" type="file" accept=".json,application/json">
+<button id="bulkImportBtn" type="button">استيراد المنتجات إلى المتجر</button>
+<p class="small" id="bulkImportStatus" aria-live="polite"></p>
+</div>
 <div style="display:flex;gap:8px"><h3 style="flex:1">المنتجات المحفوظة</h3><button id="logoutBtn" style="width:auto;padding:8px 15px">خروج</button></div>
 <div id="products"></div>
 </div></div>
@@ -63,5 +71,23 @@ function resetForm(){editingId=null;selectedImageUrl='';$('name').value='';$('de
 async function uploadImage(){const file=$('photo').files[0];if(!file)return selectedImageUrl;if(file.size>8*1024*1024)throw new Error('حجم الصورة أكبر من 8 ميغابايت');const fd=new FormData();fd.append('file',file);const d=await api('/api/admin/upload',{method:'POST',body:fd});return d.image_url}
 $('saveBtn').onclick=async()=>{try{const name=$('name').value.trim(),price=Number($('price').value);if(!name||price<=0)throw new Error('أدخل اسم المنتج وسعراً صحيحاً');const image_url=await uploadImage();if(!image_url)throw new Error('اختر صورة المنتج');const oldRaw=$('old_price').value.trim();const old_price=oldRaw?Number(oldRaw):null;if(old_price!==null&&old_price<=price)throw new Error('يجب أن يكون السعر القديم أكبر من السعر الحالي');const payload={name,description:$('description').value.trim(),price,old_price,category:$('category').value,image_url};if(editingId){await api('/api/admin/products/'+encodeURIComponent(editingId),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})}else{await api('/api/admin/products',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})}resetForm();await loadProducts();alert('تم حفظ المنتج في قاعدة البيانات بنجاح')}catch(e){alert(e.message)}};
 async function deleteProduct(id){if(!confirm('هل تريد حذف هذا المنتج؟'))return;try{await api('/api/admin/products/'+encodeURIComponent(id),{method:'DELETE'});await loadProducts()}catch(e){alert(e.message)}}
+
+$('bulkImportBtn').onclick=async()=>{
+ const file=$('bulkFile').files[0];
+ if(!file){$('bulkImportStatus').textContent='اختر ملف JSON أولاً.';return}
+ try{
+  const data=JSON.parse(await file.text());
+  if(!Array.isArray(data)||!data.length)throw new Error('الملف يجب أن يحتوي على قائمة منتجات JSON.');
+  if(data.length>200)throw new Error('قسّم الملف إلى دفعات لا تتجاوز 200 منتج.');
+  if(!confirm('سيتم إدراج '+data.length+' منتجاً في قاعدة البيانات. هل تريد المتابعة؟'))return;
+  $('bulkImportBtn').disabled=true;
+  $('bulkImportStatus').textContent='جارٍ الاستيراد...';
+  const result=await api('/api/admin/products/bulk',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  $('bulkImportStatus').textContent='تم استيراد '+result.imported+' منتج بنجاح.';
+  $('bulkFile').value='';
+  await loadProducts();
+ }catch(e){$('bulkImportStatus').textContent='لم يكتمل الاستيراد: '+e.message}
+ finally{$('bulkImportBtn').disabled=false}
+};
 checkLogin();
 </script></body></html>
